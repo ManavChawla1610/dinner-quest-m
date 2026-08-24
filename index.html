@@ -180,37 +180,33 @@
       white-space: nowrap;
     }
 
-    /* Mobile Character Scene */
+    /* Absolute Pixel-Aligned Scene Container */
     .scene-container {
       position: relative;
-      width: 100%;
-      height: 90px;
+      width: 180px;
+      height: 85px;
       margin-top: 10px;
-    }
-    .pixel-art-group {
-      position: absolute;
-      bottom: 0;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
     }
     
     .hero-guy {
       position: absolute;
-      left: 0;
+      left: -100px;
       bottom: 0;
-      width: 75px;
+      width: 88px;
       height: 85px;
-      transition: left 2.5s linear;
+      transition: left 2.5s cubic-bezier(0.25, 1, 0.5, 1);
+      display: block;
+    }
+    .hero-guy.walked {
+      left: 0px;
     }
     .hero-girl {
       position: absolute;
-      right: 0;
+      right: 0px;
       bottom: 0;
-      width: 70px;
+      width: 75px;
       height: 85px;
+      display: block;
     }
   </style>
 </head>
@@ -240,12 +236,13 @@
           Hi Maithili, will you go out for dinner with me? 
           <svg class="inline-icon" viewBox="0 0 16 16" shape-rendering="crispEdges">
             <path fill="#d97706" d="M1 2h14v3H1z"/>
-            <path fill="#f59e0b" d="M2 5h12v2H2zM3 7h10v2H3zM4 9h8v2H4zM6 11h4v2H6zM7 13h2v2H7z"/>
+            <path fill="#f59e0b" d="M2 5h12v2H2zM3 7h10v2H3zM4 9h8v2H4zM6 11h4v2H6z"/>
             <path fill="#ef4444" d="M4 6h2v2H4zM9 8h2v2H9z"/>
           </svg>
           <svg class="inline-icon" viewBox="0 0 16 16" shape-rendering="crispEdges">
             <path fill="#f59e0b" d="M2 3h4v5H2zM10 3h4v5h-4z"/>
-            <path fill="#000" d="M4 8h1v5H4zM11 8h1v5h-1zM2 13h5v1H2zM9 13h5v1H9z"/>
+            <path fill="#000" d="M4 8h1v5H4zM11 8h1v5h-1z"/>
+            <path fill="#000" d="M2 13h5v1H2zM9 13h5v1H9z"/>
           </svg>
         </div>
         <div class="options-row">
@@ -282,53 +279,54 @@
             I CAN'T WAIT! SEE YOU SOON! 
             <svg class="inline-icon" viewBox="0 0 16 16" shape-rendering="crispEdges">
               <path fill="#d97706" d="M1 2h14v3H1z"/>
-              <path fill="#f59e0b" d="M2 5h12v2H2zM3 7h10v2H3zM4 9h8v2H4zM6 11h4v2H6zM7 13h2v2H7z"/>
+              <path fill="#f59e0b" d="M2 5h12v2H2zM3 7h10v2H3zM4 9h8v2H4zM6 11h4v2H6z"/>
               <path fill="#ef4444" d="M4 6h2v2H4zM9 8h2v2H9z"/>
             </svg>
             <svg class="inline-icon" viewBox="0 0 16 16" shape-rendering="crispEdges">
               <path fill="#f59e0b" d="M2 3h4v5H2zM10 3h4v5h-4z"/>
-              <path fill="#000" d="M4 8h1v5H4zM11 8h1v5h-1zM2 13h5v1H2zM9 13h5v1H9z"/>
+              <path fill="#000" d="M4 8h1v5H4zM11 8h1v5h-1z"/>
+              <path fill="#000" d="M2 13h5v1H2zM9 13h5v1H9z"/>
             </svg>
           </span>
         </div>
         
-        <!-- Character Scene with Detailed Rose -->
+        <!-- Character Scene -->
         <div class="scene-container">
-          <div class="pixel-art-group">
-            <svg class="hero-guy" id="guy" viewBox="0 0 26 24" shape-rendering="crispEdges">
-              <path fill="#6d4c41" d="M5 2h10v4H5zM4 4h12v2H4z"/>
-              <path fill="#ffcc80" d="M5 6h10v6H5z"/>
-              <path fill="#3e2723" d="M12 7h2v2h-2zM6 7h2v2H6z"/>
-              <path fill="#d84315" d="M7 10h1v1H7zM8 11h4v1H8zM12 10h1v1h-1z"/>
-              <path fill="#43a047" d="M4 12h12v7H4z"/>
-              <path fill="#2e7d32" d="M4 12h2v7H4zM14 12h2v7h-2z"/>
-              <path fill="#fff" d="M2 13h2v5H2zM16 13h2v3h-2z"/>
-              <path fill="#fbc02d" d="M9 16h2v2H9z"/>
-              <path fill="#212121" d="M4 16h12v1H4z"/>
-              
-              <path fill="#b71c1c" d="M19 8h5v5h-5z"/>
-              <path fill="#ef5350" d="M20 7h3v1h-3zM19 9h5v2h-5zM21 11h1v1h-1z"/>
-              <path fill="#ff8a80" d="M21 9h2v1h-2z"/>
-              <path fill="#2e7d32" d="M17 14h2v5h-2z"/>
-              <path fill="#43a047" d="M16 16h2v1h-2zM19 15h2v1h-2z"/>
-              
-              <path fill="#4e342e" d="M5 19h4v4H5zM11 19h4v4h-4z"/>
-            </svg>
+          <svg class="hero-guy" id="guy" viewBox="0 0 26 25" shape-rendering="crispEdges">
+            <path fill="#6d4c41" d="M5 2h10v4H5zM4 4h12v2H4z"/>
+            <path fill="#ffcc80" d="M5 6h10v6H5z"/>
+            <path fill="#3e2723" d="M12 7h2v2h-2zM6 7h2v2H6z"/>
+            <path fill="#d84315" d="M7 10h1v1H7zM8 11h4v1H8zM12 10h1v1h-1z"/>
+            <path fill="#43a047" d="M4 12h12v7H4z"/>
+            <path fill="#2e7d32" d="M4 12h2v7H4zM14 12h2v7h-2z"/>
+            <path fill="#fff" d="M2 13h2v5H2zM16 13h2v3h-2z"/>
+            <path fill="#fbc02d" d="M9 16h2v2H9z"/>
+            <path fill="#212121" d="M4 16h12v1H4z"/>
+            
+            <!-- Rose -->
+            <path fill="#b71c1c" d="M19 8h5v5h-5z"/>
+            <path fill="#ef5350" d="M20 7h3v1h-3zM19 9h5v2h-5zM21 11h1v1h-1z"/>
+            <path fill="#ff8a80" d="M21 9h2v1h-2z"/>
+            <path fill="#2e7d32" d="M17 14h2v5h-2z"/>
+            <path fill="#43a047" d="M16 16h2v1h-2zM19 15h2v1h-2z"/>
+            
+            <!-- Green Shoes -->
+            <path fill="#2e7d32" d="M5 23h4v2H5zM11 23h4v2h-4z"/>
+          </svg>
 
-            <svg class="hero-girl" viewBox="0 0 22 25" shape-rendering="crispEdges">
-              <path fill="#ffee58" d="M3 2h16v12H3z"/>
-              <path fill="#fbc02d" d="M2 4h18v10H2z"/>
-              <path fill="#ffcc80" d="M5 6h12v6H5z"/>
-              <path fill="#3e2723" d="M7 8h3v1H7zM12 8h3v1h-3z"/>
-              <path fill="#d84315" d="M8 10h1v1H8zM9 11h4v1H9zM13 10h1v1h-1z"/>
-              <path fill="#1e88e5" d="M3 12h16v9H3z"/>
-              <path fill="#1565c0" d="M2 13h4v4H2zM16 13h4v4h-4z"/>
-              <path fill="#bbdefb" d="M7 12h8v2H7zM3 20h16v1H3z"/>
-              <path fill="#ffcc80" d="M9 15h4v3H9z"/>
-              <path fill="#ffcc80" d="M6 21h3v2H6zM13 21h3v2h-3z"/>
-              <path fill="#4e342e" d="M5 23h5v2H5zM12 23h5v2h-5z"/>
-            </svg>
-          </div>
+          <svg class="hero-girl" viewBox="0 0 22 25" shape-rendering="crispEdges">
+            <path fill="#ffee58" d="M3 2h16v12H3z"/>
+            <path fill="#fbc02d" d="M2 4h18v10H2z"/>
+            <path fill="#ffcc80" d="M5 6h12v6H5z"/>
+            <path fill="#3e2723" d="M7 8h3v1H7zM12 8h3v1h-3z"/>
+            <path fill="#d84315" d="M8 10h1v1H8zM9 11h4v1H9zM13 10h1v1h-1z"/>
+            <path fill="#1e88e5" d="M3 12h16v9H3z"/>
+            <path fill="#1565c0" d="M2 13h4v4H2zM16 13h4v4h-4z"/>
+            <path fill="#bbdefb" d="M7 12h8v2H7zM3 20h16v1H3z"/>
+            <path fill="#ffcc80" d="M9 15h4v3H9z"/>
+            <path fill="#ffcc80" d="M6 21h3v2H6zM13 21h3v2h-3z"/>
+            <path fill="#4e342e" d="M5 23h5v2H5zM12 23h5v2h-5z"/>
+          </svg>
         </div>
       </div>
       <div class="scroll-roller"></div>
@@ -369,7 +367,6 @@
         scroll1.style.visibility = 'visible';
         scroll1.classList.add('open');
         
-        // Initial placement directly beside YES button
         const yesRect = yesBtn.getBoundingClientRect();
         noWrapper.style.top = yesRect.top + 'px';
         noWrapper.style.left = (yesRect.right + 25) + 'px';
@@ -387,7 +384,6 @@
     }
 
     function dodgeNo() {
-      // First update the text so we know its new width
       noText.textContent = noPrompts[promptIndex];
       promptIndex = (promptIndex + 1) % noPrompts.length;
 
@@ -446,7 +442,7 @@
           scroll2.classList.add('open');
 
           setTimeout(() => {
-            guy.style.left = '50px';
+            guy.classList.add('walked');
           }, 400);
         }, 1200);
       }, 400);
